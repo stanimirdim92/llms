@@ -42,6 +42,9 @@ Get the vocabulary and a mental model of what LLMs are before you write code. Th
 
 ### Optional depth
 
+- [ ] **[How I use LLMs](https://www.youtube.com/watch?v=EWvNQjAaOHw)**  
+  Andrej Karpathy · Talk · ~2 h · Free  
+  A 2-hour practical tour of using LLM apps day to day: the model landscape, tokens and context windows, thinking models, search and deep research, file uploads and reading papers, the Python tool for data analysis, voice, images and memory. _The user-side companion to his Deep Dive talk (February 2025). Watch it on his own channel, not on the clickbait re-uploads that are on the skip list._
 - [ ] **[AI For Everyone](https://www.coursera.org/learn/ai-for-everyone/)**  
   DeepLearning.AI · Andrew Ng · Course · ~7 h · Audit free  
   Non-technical intro to what ML can do, AI projects and strategy. _From 2019, before generative AI. Take it if you're new to AI or manage AI projects. Otherwise go straight to Generative AI for Everyone._
@@ -1726,6 +1729,7 @@ Checked and left off the route.
 | [get-shit-done](https://github.com/gsd-build/get-shit-done) | Spec-driven development and context engineering for Claude Code. | Archived in June 2026. Development continues as open-gsd/gsd-core. |
 | [EnterpriseArchitecture](https://github.com/justinamiller/EnterpriseArchitecture) | A single README on enterprise-architecture layers, domains and maturity. | Unchanged since 2021 and lightly edited. The TOGAF course in Track B covers it properly. |
 | [llmops-python-package](https://github.com/callmesora/llmops-python-package) | An LLMOps package template with MLflow, Bedrock RAG, Docker and CI. | Stale since February 2025 and built on Poetry. MLOps Zoomcamp and the Jam With AI project cover this better. |
+| [Andrej Karpathy: "99% Use AI & LLMs Wrong"](https://www.youtube.com/watch?v=7YEHs2SMaVQ) | A re-streamed Karpathy lecture with a clickbait title, posted October 2026. | Not his channel. The two-hour lecture appears to be his 'How I use LLMs', which is in Stage 0 from the original source. |
 | [Applied AI (glossary)](https://www.cognizant.com/us/en/glossary/applied-ai) | A short marketing definition with no technical content. | Marketing content with no technical depth. |
 | [Getting Started with LLMs](https://www.linkedin.com/pulse/getting-started-llms-guide-resources-opportunities-wendy-ran-wei/) | A link roundup from April 2023. | Outdated and superseded by learn-ai-engineering. |
 | [Introduction to Artificial Intelligence](https://www.coursera.org/learn/introduction-to-ai) | A non-technical overview of AI. | Repeats AI For Everyone. |
