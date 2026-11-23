@@ -4,6 +4,7 @@
     <content url="file://$MODULE_DIR$/LLM Engineers Handbook">
       <sourceFolder url="file://$MODULE_DIR$/LLM Engineers Handbook" isTestSource="false" />
       <sourceFolder url="file://$MODULE_DIR$/LLM Engineers Handbook/app" isTestSource="false" />
+      <sourceFolder url="file://$MODULE_DIR$/LLM Engineers Handbook/src" isTestSource="false" />
       <excludeFolder url="file://$MODULE_DIR$/LLM Engineers Handbook/.venv" />
     </content>
     <orderEntry type="sourceFolder" forTests="false" />

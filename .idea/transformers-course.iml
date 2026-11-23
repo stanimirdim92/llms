@@ -3,6 +3,7 @@
   <component name="NewModuleRootManager">
     <content url="file://$MODULE_DIR$/transformers-course">
       <sourceFolder url="file://$MODULE_DIR$/transformers-course" isTestSource="false" />
+      <sourceFolder url="file://$MODULE_DIR$/transformers-course/src" isTestSource="false" />
       <excludeFolder url="file://$MODULE_DIR$/transformers-course/.venv" />
     </content>
     <orderEntry type="sourceFolder" forTests="false" />

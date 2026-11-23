@@ -20,7 +20,7 @@
   - ReLU spits out 0 for any negative input, and doesn't change the positive inputs at all. Unlike sigmoid, the output of ReLU never flattens out, no matter how large the weighted sum becomes. So wiggling the weights always gives useful feedback about how the network should change.
 
 #### Weights: 784×16 + 16×16 + 16×10
-![img.png](img.png)
+![img.png](assets/img.png)
 Every neuron in one layer connects to every neuron in the next, and each connection (each grey line) has its own weight. So the number of weights between two layers is the size of one layer times the size of the next:
 
 Connection	Count
@@ -37,4 +37,23 @@ Total
 12,960 + 42 = 13,002, which is the number the video is counting up to.
 
 The general rule for any fully connected layer is weights = inputs × outputs and biases = outputs. You'll see the same formula in PyTorch: nn.Linear(784, 16) has 784×16 weights plus 16 biases.    
+
 ### Gradient Descent
+
+
+
+### Backpropagation
+It is the algo to determining how a single training example
+would like to nudge/change the weights and biases.
+
+![img_1.png](assets/img_1.png)
+
+For first training example -> 2. 
+We modify the weight and bias up or down for each neuron
+which could have the biggest change in the prediction
+
+We do this for every training example.
+After that, we average the suggested change 
+from all wX for all training examples for each neuron.
+
+ 
