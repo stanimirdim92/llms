@@ -1,0 +1,21 @@
+# Overrides for running the stack on a public VM (a DigitalOcean droplet). Layered on top of the
+# main file, never used alone, and always with --env-file -- see .docker/docker-compose.yml for
+# why that flag is not optional. From portfolio/:
+#
+#     docker compose -f .docker/docker-compose.yml -f deploy/docker-compose.droplet.yml --env-file .env up -d
+#
+# deploy/deploy.sh runs exactly that; use it rather than typing the command.
+#
+# Kept as an override rather than an edit to the main file because the main file's choices are
+# right for a laptop and the CI smoke test, and are documented there as deliberate.
+
+services:
+  streamlit:
+    ports: !override
+      # Loopback on the droplet. The main file publishes Streamlit on all interfaces on purpose
+      # (it is a login form until a key is pasted) and says to put it behind nginx before a public
+      # box. Until that exists, this is the safe half of that advice: a published port on a VM is
+      # internet-reachable even with ufw blocking it, because Docker's forwarding rules sit ahead of
+      # ufw's. If this override is dropped, Streamlit is public on :8501 with no TLS, no timeouts
+      # and no rate limits. Reach it with an SSH tunnel: ssh -L 8501:127.0.0.1:8501 deploy@<droplet>
+      - "127.0.0.1:${STREAMLIT_HOST_PORT:-8501}:8501"

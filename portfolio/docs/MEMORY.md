@@ -380,6 +380,23 @@ ids; RapidOCR cache-location verification.
 
 Newest first.
 
+### 2026-11-29 — `deploy/` for a single droplet
+
+- **Added:** `deploy/bootstrap.sh` (swap, ufw, `deploy` user), `deploy/deploy.sh` (refuses example
+  passwords, missing keys and local edits; pulls with `--ff-only` from `FETCH_HEAD`; waits for
+  `/health/ready`, then checks nginx on :80), `deploy/docker-compose.droplet.yml` (Streamlit on
+  loopback, via `ports: !override`), `deploy/eval-weekly.sh` (live golden set with judges, for cron).
+- **Verified:** shellcheck clean; `deploy.sh` exits 1 on the example `POSTGRES_PASSWORD` and on an
+  empty `ANTHROPIC_API_KEY`; `compose config` with the override resolves Streamlit to
+  `127.0.0.1:8501` and leaves api on loopback and nginx on 80/443; the pull step works on a
+  single-branch clone (it first failed on `origin/<branch>`, which such a clone never creates).
+- **Not verified:** a full build and boot. The build container in the session sandbox could not
+  reach PyPI through the sandbox proxy (`invalid peer certificate: UnknownIssuer`), so the readiness
+  wait, the nginx check and memory on 8 GB are untested. First real run is on the droplet.
+- **Open:** the image installs torch's CUDA wheels (`nvidia-cublas`, `nvidia-cudnn-cu13`, ...)
+  through Docling. On a CPU-only droplet that is gigabytes of image and build time for nothing; a
+  CPU-only torch index in `pyproject.toml` would remove them. Not changed here.
+
 ### 2026-10-10 — hybrid retrieval (BM25 + dense) behind `HYBRID_SEARCH`; pgvector written down
 
 - **Built, off by default:** `app/retrieval/bm25.py` (in-process BM25 term weights, Qdrant applies
