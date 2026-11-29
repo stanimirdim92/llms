@@ -62,7 +62,7 @@ repos:
         language: system
         types_or: [python, pyi]
         # Scoped, because pre-commit passes paths from the *git root*: without this it hands ruff
-        # every .py in the monorepo, and `LLM Engineers Handbook/` and `fastai-dl/` fail rules
+        # every .py in the monorepo, and the course projects under `learning/` fail rules
         # portfolio's ruff.toml was never meant to govern. Verified -- it reported 4 such errors.
         files: ^portfolio/
         require_serial: true

@@ -20,12 +20,10 @@ body:
     id: project
     attributes:
       label: Project
-      description: Four independent projects, no shared code and no shared tooling.
+      description: portfolio, or a lesson project under learning/. No shared code and no shared tooling.
       options:
         - portfolio (RAG / eval / agent)
-        - fastai-dl
-        - transformers-course
-        - LLM Engineers Handbook
+        - learning (course and book projects)
         - repo-level (CI, dependabot, templates)
     validations:
       required: true

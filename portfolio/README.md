@@ -156,7 +156,8 @@ Both scripts and the `global` tenant are gone; see `docs/TECHNICAL_DECISIONS.md`
 
 `deploy/` runs this stack on a single Ubuntu VM (built for an 8 GB droplet): a one-time
 `bootstrap.sh`, a `deploy.sh` that pulls `main` and waits for `/health/ready`, a compose override
-that keeps Streamlit off the public interface, and a weekly live eval for cron. Start with
+that keeps nginx and Streamlit off the public interface until there is HTTPS, and a weekly live
+eval for cron. Start with
 [`deploy/DEPLOY.md`](deploy/DEPLOY.md). HTTP only until there is a domain for TLS.
 
 ### Running without Docker

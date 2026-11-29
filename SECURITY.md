@@ -1,8 +1,8 @@
 # Security Policy
 
-This repository holds four independent projects. Only **`portfolio/`** is under active
-development and is the only one that runs as a service; `fastai-dl/`, `transformers-course/`
-and `LLM Engineers Handbook/` are course and book material with no deployed surface.
+Only **`portfolio/`** is under active development and is the only part that runs as a service.
+`learning/` holds one folder per AI Map lesson, including the course and book projects
+(`fastai-dl`, `transformers-course`, `llm-engineers-handbook`), with no deployed surface.
 
 ## Scope
 

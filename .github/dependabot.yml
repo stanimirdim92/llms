@@ -1,7 +1,7 @@
 # Dependabot version updates.
 #
-# Scoped to `portfolio/` plus the repo-root workflows. The sibling projects
-# (`LLM Engineers Handbook/`, `fastai-dl/`, `transformers-course/`) are course and book
+# Scoped to `portfolio/` plus the repo-root workflows. The course and book projects under
+# `learning/` (`llm-engineers-handbook`, `fastai-dl`, `transformers-course`) are course and book
 # material that is read and run, not deployed -- updating their pins would be a weekly PR
 # stream with nothing at stake.
 #

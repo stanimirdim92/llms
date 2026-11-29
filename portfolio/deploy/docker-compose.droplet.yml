@@ -19,3 +19,12 @@ services:
       # ufw's. If this override is dropped, Streamlit is public on :8501 with no TLS, no timeouts
       # and no rate limits. Reach it with an SSH tunnel: ssh -L 8501:127.0.0.1:8501 deploy@<droplet>
       - "127.0.0.1:${STREAMLIT_HOST_PORT:-8501}:8501"
+
+  nginx:
+    ports: !override
+      # Private until there is TLS. nginx serves HTTP only (see conf.d/default.conf), so on a public
+      # interface every API key would cross the internet in clear text. Loopback by default; reach it
+      # through an SSH tunnel. Set NGINX_BIND=0.0.0.0 in .env only once HTTPS is in place -- ufw does
+      # not stand in for this, because Docker's forwarding rules run ahead of ufw's.
+      - "${NGINX_BIND:-127.0.0.1}:80:80"
+      - "${NGINX_BIND:-127.0.0.1}:443:443"

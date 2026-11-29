@@ -20,9 +20,7 @@ body:
       label: Project
       options:
         - portfolio (RAG / eval / agent)
-        - fastai-dl
-        - transformers-course
-        - LLM Engineers Handbook
+        - learning (course and book projects)
         - repo-level (CI, dependabot, templates)
     validations:
       required: true

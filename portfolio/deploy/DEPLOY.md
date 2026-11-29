@@ -14,7 +14,7 @@ laptop / Claude Code  --push-->  GitHub (llms, main)  --deploy.sh pulls-->  drop
 |---|---|---|
 | `bootstrap.sh` | once, as root | swap, ufw (22/80/443), security updates, a `deploy` user, `/srv/llms` |
 | `deploy.sh` | every deploy, as `deploy` | checks `.env`, pulls `main`, rebuilds, waits for `/health/ready`, checks nginx |
-| `docker-compose.droplet.yml` | used by `deploy.sh` | binds Streamlit to loopback on the server |
+| `docker-compose.droplet.yml` | used by `deploy.sh` | keeps nginx and Streamlit on loopback until there is HTTPS |
 | `eval-weekly.sh` | weekly by cron, as `deploy` | live golden-set eval with judges, logged to `~/eval-logs/` |
 
 ## First deploy
@@ -40,12 +40,17 @@ laptop / Claude Code  --push-->  GitHub (llms, main)  --deploy.sh pulls-->  drop
 5. **Create a tenant and an API key**, as the README's Quickstart describes, from
    `/srv/llms/portfolio` on the droplet.
 
-The API is then on `http://<droplet-ip>/` through nginx. Streamlit is not public; open it from
-your laptop through an SSH tunnel:
+Nothing is public yet. nginx serves plain HTTP, so until there is HTTPS it listens on the
+droplet's loopback only, and so does Streamlit. Open both from your laptop through one SSH tunnel:
 
 ```bash
-ssh -L 8501:127.0.0.1:8501 deploy@<droplet-ip>    # then open http://localhost:8501
+ssh -N -L 8080:127.0.0.1:80 -L 8501:127.0.0.1:8501 deploy@<droplet-ip>
+# API:       http://localhost:8080/health/ready  (and every other route, with your key)
+# Streamlit: http://localhost:8501
 ```
+
+PyCharm can hold the same tunnel open: an SSH configuration for `deploy@<droplet-ip>` with
+two local port forwardings, 8080 to 127.0.0.1:80 and 8501 to 127.0.0.1:8501.
 
 ## Every later deploy
 
@@ -87,9 +92,10 @@ against the baseline and look", since a live run drifts a little from the record
 
 ## Not done yet
 
-- **TLS.** nginx serves HTTP only, and `.docker/nginx/conf.d/default.conf` describes the steps for
-  HTTPS once there is a domain pointing at the droplet. Until then, anything sent to the API,
-  including the API key, crosses the network in clear text.
+- **TLS, then going public.** nginx serves HTTP only, and `.docker/nginx/conf.d/default.conf`
+  describes the steps for HTTPS once there is a domain pointing at the droplet. Only after that,
+  set `NGINX_BIND=0.0.0.0` in `.env` and redeploy to make the API public. Setting it earlier
+  sends every API key across the internet in clear text.
 - **Streamlit behind nginx.** It stays on loopback until nginx proxies it, with WebSocket support.
 - **Capacity.** The project's scale target is 8 vCPU / 16 GB (`docs/MEMORY.md`). This droplet is
   half that, so it is for demos and evals, not that target. Watch `docker stats` during the first
