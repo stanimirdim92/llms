@@ -50,6 +50,7 @@ You can explain why your agent failed on a task by reading its trace, and say wh
 - [The components of agent memory](K66-the-components-of-agent-memory/README.md) · ~0.5 h
 - [A Practical Guide to Context Compaction](K67-a-practical-guide-to-context-compaction/README.md) · ~0.3 h
 - [MCP vs CLI vs Skills: What Each Costs in Context](K68-mcp-vs-cli-vs-skills-what-each-costs-in-context/README.md) · ~0.25 h
+- [How to Build an Agent Harness in One Prompt (OpenWorker Harness SDK)](K82-how-to-build-an-agent-harness-in-one-prompt-openworker-harne/README.md) · ~2 h
 
 _The part above is generated from the AI Map by `learning/sync_ai_map.py`. Everything after this block is yours: put the stage project here or in its own folder._
 <!-- ai-map:end -->

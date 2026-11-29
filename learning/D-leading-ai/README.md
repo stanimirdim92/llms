@@ -34,4 +34,3 @@ You can say which of a company's AI systems would be high-risk under the EU AI A
 
 _The part above is generated from the AI Map by `learning/sync_ai_map.py`. Everything after this block is yours: put the stage project here or in its own folder._
 <!-- ai-map:end -->
-

@@ -158,7 +158,7 @@ It rewrites only the generated part of each README, so your notes stay.
 
 ## [Stage 8: Agents](08-agents/README.md)
 
-31 lessons, ~89.3 h of core material.
+32 lessons, ~89.3 h of core material.
 
 - [Hugging Face AI Agents Course](08-agents/A16-hugging-face-ai-agents-course/README.md) · core · ~16 h
 - [GenAI_Agents](08-agents/F17-genai-agents/README.md) · core · ~20 h
@@ -191,6 +191,7 @@ It rewrites only the generated part of each README, so your notes stay.
 - [The components of agent memory](08-agents/K66-the-components-of-agent-memory/README.md) · opt · ~0.5 h
 - [A Practical Guide to Context Compaction](08-agents/K67-a-practical-guide-to-context-compaction/README.md) · opt · ~0.3 h
 - [MCP vs CLI vs Skills: What Each Costs in Context](08-agents/K68-mcp-vs-cli-vs-skills-what-each-costs-in-context/README.md) · opt · ~0.25 h
+- [How to Build an Agent Harness in One Prompt (OpenWorker Harness SDK)](08-agents/K82-how-to-build-an-agent-harness-in-one-prompt-openworker-harne/README.md) · opt · ~2 h
 
 ## [Stage 9: Production: MLOps and LLMOps](09-production/README.md)
 
