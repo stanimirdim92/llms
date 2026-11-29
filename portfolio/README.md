@@ -152,6 +152,13 @@ zero-setup demo and cost a permanent exception in the one sentence that matters 
 this system — isolation was "your documents **plus global**" rather than "your documents".
 Both scripts and the `global` tenant are gone; see `docs/TECHNICAL_DECISIONS.md`.
 
+### Running on a server
+
+`deploy/` runs this stack on a single Ubuntu VM (built for an 8 GB droplet): a one-time
+`bootstrap.sh`, a `deploy.sh` that pulls `main` and waits for `/health/ready`, a compose override
+that keeps Streamlit off the public interface, and a weekly live eval for cron. Start with
+[`deploy/DEPLOY.md`](deploy/DEPLOY.md). HTTP only until there is a domain for TLS.
+
 ### Running without Docker
 
 Needs a reachable Qdrant, Postgres, and Redis (`QDRANT_URL`, `DB_HOST`/`DB_PORT`,
