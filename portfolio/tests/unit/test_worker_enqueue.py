@@ -421,6 +421,74 @@ async def _assert_concurrent_init_succeeds(url: str) -> None:
         await engine.dispose()
 
 
+async def test_init_db_lets_the_app_role_use_the_job_queue() -> None:
+    """Every upload enqueues as `app_db_user`, so that role needs rights on procrastinate's tables.
+
+    The migration's `ALTER DEFAULT PRIVILEGES` was meant to cover them, but it is still
+    uncommitted when procrastinate's own connection creates them inside the same `init_db`
+    transaction, so they came out with no grant at all. Seen on the first droplet deploy: every
+    `POST /v1/documents` was a 500 with `permission denied for table procrastinate_jobs`.
+
+    Two halves: a fresh database, and one that already has the tables without the grants (what
+    every database built before the fix looks like), which a restart must repair.
+    """
+    if not await _postgres_reachable(_test_database_url()):
+        pytest.skip("no Postgres reachable -- start it with docker compose")
+
+    role = get_settings().app_db_user
+    async with _scratch_database() as url:
+        await _run_init_db(url)
+        assert await _missing_queue_privileges(url, role) == []
+
+        engine = create_async_engine(url)
+        try:
+            async with engine.begin() as conn:
+                await conn.execute(text(f"REVOKE ALL ON ALL TABLES IN SCHEMA public FROM {role}"))
+                await conn.execute(text(f"REVOKE ALL ON ALL SEQUENCES IN SCHEMA public FROM {role}"))
+        finally:
+            await engine.dispose()
+        assert await _missing_queue_privileges(url, role) != []  # the revoke really took
+
+        await _run_init_db(url)
+        assert await _missing_queue_privileges(url, role) == []
+
+
+async def _run_init_db(url: str) -> None:
+    # A subprocess, so `init_db`'s once-per-process guard and cached engines start clean each time.
+    process = await asyncio.create_subprocess_exec(
+        sys.executable,
+        "-c",
+        "import asyncio, app.db; asyncio.run(app.db.init_db())",
+        env={**os.environ, "DATABASE_URL": url},
+        stderr=asyncio.subprocess.PIPE,
+    )
+    _, stderr = await process.communicate()
+    assert process.returncode == 0, stderr.decode()
+
+
+async def _missing_queue_privileges(url: str, role: str) -> list[str]:
+    engine = create_async_engine(url)
+    try:
+        async with engine.connect() as conn:
+            result = await conn.execute(
+                text(
+                    # One privilege per call: given a list, has_*_privilege is true when ANY of
+                    # them is held, so a partial grant would pass.
+                    "SELECT c.relname || ':' || p.priv FROM pg_class c "
+                    "JOIN pg_namespace n ON n.oid = c.relnamespace "
+                    "CROSS JOIN unnest(ARRAY['SELECT', 'INSERT', 'UPDATE', 'DELETE', 'USAGE']) AS p(priv) "
+                    "WHERE n.nspname = 'public' AND c.relname LIKE 'procrastinate%' AND ("
+                    " (c.relkind = 'r' AND p.priv <> 'USAGE' AND NOT has_table_privilege(:role, c.oid, p.priv))"
+                    " OR (c.relkind = 'S' AND p.priv = 'USAGE' AND NOT has_sequence_privilege(:role, c.oid, p.priv))) "
+                    "ORDER BY 1"
+                ),
+                {"role": role},
+            )
+            return list(result.scalars().all())
+    finally:
+        await engine.dispose()
+
+
 async def test_status_transitions_stamp_updated_at(db: SessionFactory) -> None:
     """`updated_at` is what makes a dead worker detectable: `processing` says nothing on its
     own, `processing` since 40 minutes ago says the worker died. It's maintained by the

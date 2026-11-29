@@ -130,6 +130,16 @@ for the WHERE clauses above.
   what does the narrowing for `documentrecord`; a second, hand-maintained grant list per table
   would be one more thing to remember when a migration adds a table, which is exactly the
   silent-gap shape this project keeps finding elsewhere.
+- **`ALTER DEFAULT PRIVILEGES` does NOT reach procrastinate's tables; the GRANTs at the end of
+  `_apply_procrastinate_schema` do.** The migration sets the default privileges on `init_db`'s
+  connection, uncommitted, and procrastinate creates its tables on its *own* connection inside
+  that same transaction, so they come out with no grant at all. Every upload then 500s with
+  `permission denied for table procrastinate_jobs`, because the api enqueues as `app_db_user`.
+  Found on the first droplet deploy (2026-11-29). No test checked the app role's rights on these
+  tables until then, so the suite stayed green.
+  The GRANTs run on every start, not only after a fresh apply, so an older database is repaired by
+  a restart. `test_init_db_lets_the_app_role_use_the_job_queue` pins both halves -- moving the
+  GRANTs inside the fresh-apply branch turns its repair half red.
 - **`tests/unit/test_structural_boundaries.py` is the other half**, and doesn't need
   Postgres at all: an AST sweep asserting `DocumentRecord` is queried (`select`/`update`/
   `delete`/`session.get`) from `app/registry/db.py` alone. RLS is a backstop for a query that

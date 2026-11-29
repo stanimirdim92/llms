@@ -237,16 +237,23 @@ async def _apply_procrastinate_schema(conn: AsyncConnection) -> None:
     """
     from app.worker.app import app as procrastinate_app  # noqa: PLC0415 -- avoids an import cycle
 
-    if (await conn.execute(text("SELECT to_regclass('procrastinate_jobs')"))).scalar() is not None:
-        return
+    if (await conn.execute(text("SELECT to_regclass('procrastinate_jobs')"))).scalar() is None:
+        # Runs on procrastinate's own pool, not `conn` -- its schema SQL is a single multi-statement
+        # script its connector executes itself. That's a second connection, so the ordering matters:
+        # this is awaited to completion (and its DDL committed) before the caller's transaction ends
+        # and releases the advisory lock, which is what makes the next process see a finished schema
+        # rather than a half-built one.
+        async with procrastinate_app.open_async():
+            await procrastinate_app.schema_manager.apply_schema_async()
 
-    # Runs on procrastinate's own pool, not `conn` -- its schema SQL is a single multi-statement
-    # script its connector executes itself. That's a second connection, so the ordering matters:
-    # this is awaited to completion (and its DDL committed) before the caller's transaction ends
-    # and releases the advisory lock, which is what makes the next process see a finished schema
-    # rather than a half-built one.
-    async with procrastinate_app.open_async():
-        await procrastinate_app.schema_manager.apply_schema_async()
+    # Without these, every upload is a 500 (`permission denied for table procrastinate_jobs`): the
+    # api enqueues as `app_db_user`. The migration's `ALTER DEFAULT PRIVILEGES` does not reach these
+    # tables -- it is still uncommitted on `conn` when procrastinate's own connection creates them.
+    # Run on every start, not only after a fresh apply, so a database built before this fix is
+    # repaired too. Both statements are idempotent. The role name is operator config, not input.
+    role = get_settings().app_db_user
+    await conn.execute(text(f"GRANT SELECT, INSERT, UPDATE, DELETE ON ALL TABLES IN SCHEMA public TO {role}"))
+    await conn.execute(text(f"GRANT USAGE, SELECT ON ALL SEQUENCES IN SCHEMA public TO {role}"))
 
 
 @asynccontextmanager

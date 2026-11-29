@@ -69,13 +69,15 @@ def upgrade() -> None:
     op.execute(sa.text(f"GRANT SELECT, INSERT, UPDATE, DELETE ON ALL TABLES IN SCHEMA public TO {_ROLE}"))
     op.execute(sa.text(f"GRANT USAGE, SELECT ON ALL SEQUENCES IN SCHEMA public TO {_ROLE}"))
 
-    # Covers every table this migration's own connection creates *later* -- which includes
-    # procrastinate's, applied by `app/db.py::_apply_procrastinate_schema` under the same
-    # `postgres_user` role immediately after this migration runs on a fresh database, and any
-    # future Alembic revision that adds a table. Without this, a new table is invisible to
+    # Covers every table this role creates *after this commits* -- any future Alembic revision that
+    # adds a table. NOT procrastinate's: `init_db` creates those on another connection before this
+    # transaction commits, so `app/db.py::_apply_procrastinate_schema` grants them itself.
+    # Without this, a new table is invisible to
     # `app_db_user` until someone remembers a second, manual GRANT -- which is exactly the kind
     # of silent gap this project's own history keeps finding in other layers.
-    op.execute(sa.text(f"ALTER DEFAULT PRIVILEGES IN SCHEMA public GRANT SELECT, INSERT, UPDATE, DELETE ON TABLES TO {_ROLE}"))
+    op.execute(
+        sa.text(f"ALTER DEFAULT PRIVILEGES IN SCHEMA public GRANT SELECT, INSERT, UPDATE, DELETE ON TABLES TO {_ROLE}")
+    )
     op.execute(sa.text(f"ALTER DEFAULT PRIVILEGES IN SCHEMA public GRANT USAGE, SELECT ON SEQUENCES TO {_ROLE}"))
 
     # `FORCE`, not just `ENABLE` -- without it, RLS is skipped for the table's *owner*, which is
@@ -118,7 +120,11 @@ def downgrade() -> None:
     # the cluster, including other databases' `ALTER DEFAULT PRIVILEGES` entries for it. This
     # only cleans up the current database; a role also migrated into `portfolio_test` and
     # `portfolio_migrations_test` needs the same downgrade run there before the role will drop.
-    op.execute(sa.text(f"ALTER DEFAULT PRIVILEGES IN SCHEMA public REVOKE SELECT, INSERT, UPDATE, DELETE ON TABLES FROM {_ROLE}"))
+    op.execute(
+        sa.text(
+            f"ALTER DEFAULT PRIVILEGES IN SCHEMA public REVOKE SELECT, INSERT, UPDATE, DELETE ON TABLES FROM {_ROLE}"
+        )
+    )
     op.execute(sa.text(f"ALTER DEFAULT PRIVILEGES IN SCHEMA public REVOKE USAGE, SELECT ON SEQUENCES FROM {_ROLE}"))
     op.execute(sa.text(f"REVOKE ALL PRIVILEGES ON ALL TABLES IN SCHEMA public FROM {_ROLE}"))
     op.execute(sa.text(f"REVOKE ALL PRIVILEGES ON ALL SEQUENCES IN SCHEMA public FROM {_ROLE}"))

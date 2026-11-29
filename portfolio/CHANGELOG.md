@@ -13,6 +13,14 @@ Reasoning, measurements and what we got wrong are deliberately *not* here; they 
 
 ## [Unreleased]
 
+### 2026-11-29
+
+#### Fixed
+
+- **`POST /v1/documents` returned 500 on every upload against a freshly created database**
+  (`permission denied for table procrastinate_jobs`). Restarting the api or worker on the new
+  version repairs an existing database; nothing to run by hand.
+
 ### 2026-10-10
 
 #### Added

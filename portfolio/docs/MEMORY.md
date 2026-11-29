@@ -380,6 +380,30 @@ ids; RapidOCR cache-location verification.
 
 Newest first.
 
+### 2026-11-29 — first real droplet deploy; two upload failures fixed
+
+- **Deployed** to `stanimir-llm-server` (165.245.246.4, 4 vCPU / 7.7 GB, Ubuntu 26.04, no GPU),
+  checkout at `/usr/local/www/llms` (the owner's choice, not `DEPLOY.md`'s `/srv/llms`;
+  `deploy.sh` finds its own path). `bootstrap.sh` ran clean. **Verified:** all seven containers
+  up, api/nginx/Streamlit health 200, only :22 listening publicly; **2.2 GB used at rest**, swap
+  untouched. Not yet measured: memory during a large ingest.
+- **Upload 500 #1, server only:** `PermissionError: /app/data/uploads`. `../data` is a bind mount
+  owned by `deploy` (uid 1000); the containers run as `appuser` (uid 999, from `useradd --system`,
+  not pinned). Fixed on the server with `install -d -o 999 -g 999 data/uploads data/processed`.
+  **Open:** neither `bootstrap.sh` nor `deploy.sh` creates them, so a fresh droplet hits it again.
+- **Upload 500 #2, a code bug:** `permission denied for table procrastinate_jobs`. The migration's
+  `ALTER DEFAULT PRIVILEGES` is uncommitted when procrastinate's own connection creates its tables,
+  so they got no grant for `app_db_user`. Live ACLs confirmed it: the 4 Alembic tables had
+  `portfolio_app=arwd`, the 8 procrastinate tables and sequences had none. Fixed in
+  `_apply_procrastinate_schema` (GRANTs on every start); contract in `.claude/rules/database.md`.
+  **Verified:** new test red on `main` with all 20 privileges missing, green with the fix; both
+  mutations (GRANTs removed; GRANTs moved inside the fresh-apply branch) turn it red.
+- **Gate:** ruff, format and ty clean. `pytest tests/unit` is **541 passed, 6 failed, 0 skipped**;
+  the same seed on `main` gives the same 6 failures, so they predate this change:
+  `test_qa_dataset` (4 golden figure chunks changed), `test_eval_gate` reranker case, two in
+  `test_qdrant_filtering` (prune), `test_ingest_failures` prune (order-dependent: passes alone),
+  `test_corpus_answering` budget cut. **Not investigated.**
+
 ### 2026-11-29 — `deploy/` for a single droplet
 
 - **Added:** `deploy/bootstrap.sh` (swap, ufw, `deploy` user), `deploy/deploy.sh` (refuses example
