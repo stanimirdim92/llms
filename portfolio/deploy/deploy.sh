@@ -40,7 +40,7 @@ fi
 echo "== pulling $BRANCH"
 git -C "$REPO" fetch --quiet origin "$BRANCH"
 git -C "$REPO" checkout --quiet "$BRANCH"
-git -C "$REPO" merge --ff-only --quiet "origin/$BRANCH"
+git -C "$REPO" merge --ff-only --quiet FETCH_HEAD   # not origin/$BRANCH: a single-branch clone never creates it
 echo "at $(git -C "$REPO" log -1 --format='%h %s')"
 
 echo "== building and starting"
