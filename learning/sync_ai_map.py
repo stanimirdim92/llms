@@ -52,6 +52,7 @@ STAGE_DIR = {
     "A": "A-using-coding-agents",
     "B": "B-software-engineering",
     "C": "C-shaping-the-build",
+    "D": "D-leading-ai",
 }
 
 

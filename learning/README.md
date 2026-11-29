@@ -280,4 +280,24 @@ It rewrites only the generated part of each README, so your notes stay.
 - [Skills Map Part 5: Shaping the Build](C-shaping-the-build/N14-skills-map-part-5-shaping-the-build/README.md) · core · ~0.3 h
 - [Systems Engineering](C-shaping-the-build/M6-systems-engineering/README.md) · opt · ~1.5 h
 - [Should You Actually Add AI To That? A Four-Question Audit For Product Teams](C-shaping-the-build/K81-should-you-actually-add-ai-to-that-a-four-question-audit-for/README.md) · opt · ~0.3 h
+
+## [Track D: Leading AI](D-leading-ai/README.md)
+
+15 lessons, ~36 h of core material.
+
+- [Making AI Work: Leadership, Lab, and Crowd](D-leading-ai/LD1-making-ai-work-leadership-lab-and-crowd/README.md) · core · ~0.5 h
+- [AI Transformation Playbook](D-leading-ai/LD2-ai-transformation-playbook/README.md) · core · ~1 h
+- [AI Strategy and Governance](D-leading-ai/LD3-ai-strategy-and-governance/README.md) · core · ~11 h
+- [High-level summary of the AI Act](D-leading-ai/LD4-high-level-summary-of-the-ai-act/README.md) · core · ~1.5 h
+- [NIST AI Risk Management Framework (AI RMF 1.0)](D-leading-ai/LD5-nist-ai-risk-management-framework-ai-rmf-1-0/README.md) · core · ~3 h
+- [Managing Machine Learning Projects](D-leading-ai/LD6-managing-machine-learning-projects/README.md) · core · ~19 h
+- [AI For Business Specialization](D-leading-ai/LD7-ai-for-business-specialization/README.md) · opt · ~44 h
+- [Navigating Generative AI for Leaders Specialization](D-leading-ai/LD8-navigating-generative-ai-for-leaders-specialization/README.md) · opt · ~17 h
+- [Establish an AI Center of Excellence](D-leading-ai/LD9-establish-an-ai-center-of-excellence/README.md) · opt · ~0.5 h
+- [The Emerging Agentic Enterprise: How Leaders Must Navigate a New Age of AI](D-leading-ai/LD10-the-emerging-agentic-enterprise-how-leaders-must-navigate-a/README.md) · opt · ~1.5 h
+- [Generative AI Profile (NIST AI 600-1)](D-leading-ai/LD11-generative-ai-profile-nist-ai-600-1/README.md) · opt · ~2 h
+- [Beyond vibe checks: A PM's complete guide to evals](D-leading-ai/LD12-beyond-vibe-checks-a-pm-s-complete-guide-to-evals/README.md) · opt · ~1 h
+- [LLM Inference: What AI Founders Should Know About Costs](D-leading-ai/LD13-llm-inference-what-ai-founders-should-know-about-costs/README.md) · opt · ~0.5 h
+- [OMB M-25-21: Accelerating Federal Use of AI through Innovation, Governance, and Public Trust](D-leading-ai/LD14-omb-m-25-21-accelerating-federal-use-of-ai-through-innovatio/README.md) · opt · ~1 h
+- [The rise and ROI of the chief AI officer](D-leading-ai/LD15-the-rise-and-roi-of-the-chief-ai-officer/README.md) · opt · ~0.5 h
 <!-- ai-map:end -->
