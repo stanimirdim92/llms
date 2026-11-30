@@ -29,56 +29,56 @@ dependencies = [
     # `implementation="redispy"` uses the redis-py already here.
     "limits>=5.8.0,<6.0.0",
     "fastapi[standard]>=0.141.1,<0.150.0",
-    "uvicorn>=0.52.0,<0.60.0",
+    "uvicorn>=0.54.0,<0.60.0",
     "uvicorn-worker>=0.4.0,<=1.0.0",
-    "sqlmodel>=0.0.39,<0.0.50",
+    "sqlmodel>=0.0.50,<0.0.51",
 
     # AI Engineer Portfolio (track) — RAG / eval / agent additions.
     # Generation, embeddings, vector store, and reranking all go through LangChain's
     # integration packages (not the raw provider SDKs) so Epic 1 is built on the same
     # framework Epic 3's LangGraph agent runs on, per the original plan.
-    "langchain>=1.3.14,<2.0.0",
+    "langchain>=1.5.2,<2.0.0",
     "langchain-core>=1.5.1,<2.0.0",
     "langchain-community>=0.4.2,<0.5.0",
-    "langchain-openai>=1.4.1,<2.0.0",
-    "langgraph-checkpoint-postgres>=3.1.1,<4.0.0",
+    "langchain-openai>=1.8.5,<2.0.0",
+    "langgraph-checkpoint-postgres>=3.2.1,<4.0.0",
     "langgraph>=1.2.9,<2.0.0",
-    "langchain-anthropic>=1.5.2,<2.0.0",
-    "langchain-voyageai>=0.4.0,<1.0.0",
+    "langchain-anthropic>=1.7.13,<2.0.0",
+    "langchain-voyageai>=0.4.1,<1.0.0",
     "langchain-qdrant>=1.1.0,<2.0.0",
-    "qdrant-client>=1.19.0,<2.0.0",
+    "qdrant-client>=1.20.0,<2.0.0",
     "psycopg[binary]>=3.3.4,<4.0.0",
     # Postgres, not the sqlite checkpointer: this project runs one database engine.
-    "pydantic-settings>=2.14.2,<3.0.0",
-    "docling>=2.115.0,<3.0.0",
+    "pydantic-settings>=2.16.3,<3.0.0",
+    "docling>=2.154.0,<3.0.0",
     "structlog>=26.1.0,<27.0.0",
-    "streamlit>=1.60.0,<2.0.0",
-    "procrastinate>=3.9",
+    "streamlit>=1.67.0,<2.0.0",
+    "procrastinate>=3.12.0",
     # Kept declared, but the reason changed and the old one is now false: it said
     # `scripts/fetch_corpus.py` imports it, and that script went with the curated corpus. No
     # runtime module imports httpx directly today -- `fastapi[standard]`, `anthropic` and
     # `qdrant-client` all pull it in, and the only direct importers are two test modules
     # (`ASGITransport`/`AsyncClient`). Declared anyway because a test-suite dependency arriving
     # transitively through a *runtime* package is exactly what breaks when that package drops it.
-    "httpx>=0.28.1,<0.29.0",
+    "httpx>=0.29.0,<0.30.0",
     # Versioned migrations. Not optional-extra material: `init_db` runs `upgrade head` at boot on
     # every api and worker process, so it is a runtime dependency of the image.
-    "alembic>=1.18.0,<2.0.0",
+    "alembic>=1.20.1,<2.0.0",
 ]
 
 [project.optional-dependencies]
 dev = [
-  "devtools>=0.12.2",
-  "ruff>=0.16.1",
-  "ty>=0.0.63",
+  "devtools>=0.13.0",
+  "ruff>=0.17.6",
+  "ty>=0.0.112",
   "memory-profiler>=0.61.0,<1",
-  "pytest>=9.1.1,<10",
-  "pyrefly>=1.2",
+  "pytest>=9.2.0,<10",
+  "pyrefly>=1.5.0",
   # Auth is the one path where a silent regression means cross-tenant data access, so it
   # gets database-backed tests. They run against a real Postgres (see tests/db/) and skip
   # when none is reachable, rather than substituting SQLite -- testing on an engine the
   # app never uses is how a backend-specific bug hides.
-  "pytest-asyncio>=1.3.0,<2",
+  "pytest-asyncio>=1.5.0,<2",
   # Randomises test order every run, and reseeds `random` per test. Replaced a working
   # agreement to "run the suite three times before calling it green" -- three identical runs
   # use the same order every time, so they can only catch timing races and state leaking
@@ -88,7 +88,7 @@ dev = [
   "pytest-randomly>=4.0.0,<5",
   # Drives .pre-commit-config.yaml. Every project-tool hook there is a `local` hook calling
   # `uv run`, so pre-commit orchestrates but does not own tool versions -- those stay in uv.lock.
-  "pre-commit>=4.5.0,<5",
+  "pre-commit>=4.7.0,<5",
   # CVE scan over the exported lockfile; the same command CI runs, available locally.
   "pip-audit>=2.10.1,<3",
 ]
@@ -100,7 +100,7 @@ eval = [
 local-reranker = [
   "sentence-transformers>=5.6.1,<6.0.0",
   # CrossEncoderReranker moved out of `langchain` into this package in the 1.0 split
-  "langchain-classic>=1.0.8,<2.0.0",
+  "langchain-classic>=1.1.0,<2.0.0",
 ]
 
 
