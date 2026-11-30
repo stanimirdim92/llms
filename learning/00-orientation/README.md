@@ -26,6 +26,7 @@ You can explain how a transformer predicts the next token, and why models halluc
 - [What is generative AI?](A11-what-is-generative-ai/README.md) · ~0.5 h
 - [Google AI Professional Certificate](A1-google-ai-professional-certificate/README.md) · ~8 h
 - [How Transformer LLMs Work](L5-how-transformer-llms-work/README.md) · ~2 h
+- [Transformer Explainer](K83-transformer-explainer/README.md) · ~1 h
 
 _The part above is generated from the AI Map by `learning/sync_ai_map.py`. Everything after this block is yours: put the stage project here or in its own folder._
 <!-- ai-map:end -->

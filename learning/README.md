@@ -9,7 +9,7 @@ It rewrites only the generated part of each README, so your notes stay.
 
 ## [Stage 0: Orientation](00-orientation/README.md)
 
-10 lessons, ~31 h of core material.
+11 lessons, ~31 h of core material.
 
 - [AI For Everyone](00-orientation/A8-ai-for-everyone/README.md) · opt · ~7 h
 - [Generative AI for Everyone](00-orientation/A14-generative-ai-for-everyone/README.md) · core · ~6 h
@@ -21,6 +21,7 @@ It rewrites only the generated part of each README, so your notes stay.
 - [Google AI Professional Certificate](00-orientation/A1-google-ai-professional-certificate/README.md) · opt · ~8 h
 - [How Transformer LLMs Work](00-orientation/L5-how-transformer-llms-work/README.md) · opt · ~2 h
 - [The AI Engineering Skills Map](00-orientation/N1-the-ai-engineering-skills-map/README.md) · core · ~1 h
+- [Transformer Explainer](00-orientation/K83-transformer-explainer/README.md) · opt · ~1 h
 
 ## [Stage 1: Python and math footing](01-python-and-math/README.md)
 

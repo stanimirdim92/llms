@@ -17,6 +17,10 @@ Post-training end to end: reward models, PPO and GRPO, DPO and other direct alig
 
 Updated November 2026; the print edition is from Manning. The reference text to pair with the post-training courses.
 
+## Also
+
+- [Print edition (Manning, 2026)](https://www.manning.com/books/the-rlhf-book)
+
 _The part above is generated from the AI Map by `learning/sync_ai_map.py`. Everything after this block is yours and survives a re-run._
 <!-- ai-map:end -->
 
