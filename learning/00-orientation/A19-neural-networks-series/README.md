@@ -22,7 +22,7 @@ _The part above is generated from the AI Map by `learning/sync_ai_map.py`. Every
 
 ## Status
 
-- [ ] Started
+- [x] Started
 - [ ] Finished
 
 ## Notes
