@@ -31,6 +31,7 @@ You can pick zero-shot, few-shot or chain-of-thought for a task, explain a promp
 - [Prompt Engineering Interactive Tutorial](Q1-prompt-engineering-interactive-tutorial/README.md) · not stated
 - [ChatGPT Prompt Engineering for Developers](Q2-chatgpt-prompt-engineering-for-developers/README.md) · ~2 h
 - [Building with the Claude API](K36-building-with-the-claude-api/README.md) · ~10 h
+- [AI Engineer Notebooks](K84-ai-engineer-notebooks/README.md) · ~30 h
 
 _The part above is generated from the AI Map by `learning/sync_ai_map.py`. Everything after this block is yours: put the stage project here or in its own folder._
 <!-- ai-map:end -->

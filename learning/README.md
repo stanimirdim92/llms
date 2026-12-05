@@ -40,7 +40,7 @@ It rewrites only the generated part of each README, so your notes stay.
 
 ## [Stage 2: Build with LLM APIs](02-build-with-llm-apis/README.md)
 
-15 lessons, ~26.5 h of core material.
+16 lessons, ~26.5 h of core material.
 
 - [Building software on top of LLMs (PyCon 2025)](02-build-with-llm-apis/E8-building-software-on-top-of-llms-pycon-2025/README.md) · core · ~4 h
 - [Anthropic courses](02-build-with-llm-apis/G3-anthropic-courses/README.md) · core · ~8 h
@@ -57,6 +57,7 @@ It rewrites only the generated part of each README, so your notes stay.
 - [Prompt Engineering Interactive Tutorial](02-build-with-llm-apis/Q1-prompt-engineering-interactive-tutorial/README.md) · opt · not stated
 - [ChatGPT Prompt Engineering for Developers](02-build-with-llm-apis/Q2-chatgpt-prompt-engineering-for-developers/README.md) · opt · ~2 h
 - [Building with the Claude API](02-build-with-llm-apis/K36-building-with-the-claude-api/README.md) · opt · ~10 h
+- [AI Engineer Notebooks](02-build-with-llm-apis/K84-ai-engineer-notebooks/README.md) · opt · ~30 h
 
 ## [Stage 3: Machine learning foundations](03-ml-foundations/README.md)
 
@@ -277,11 +278,13 @@ It rewrites only the generated part of each README, so your notes stay.
 
 ## [Track C: Shaping the build](C-shaping-the-build/README.md)
 
-3 lessons, ~0.3 h of core material.
+5 lessons, ~0.3 h of core material.
 
 - [Skills Map Part 5: Shaping the Build](C-shaping-the-build/N14-skills-map-part-5-shaping-the-build/README.md) · core · ~0.3 h
 - [Systems Engineering](C-shaping-the-build/M6-systems-engineering/README.md) · opt · ~1.5 h
 - [Should You Actually Add AI To That? A Four-Question Audit For Product Teams](C-shaping-the-build/K81-should-you-actually-add-ai-to-that-a-four-question-audit-for/README.md) · opt · ~0.3 h
+- [AI Engineer & Forward Deployed Engineer Interview Handbook](C-shaping-the-build/K85-ai-engineer-forward-deployed-engineer-interview-handbook/README.md) · opt · ~8 h
+- [The FDE Handbook](C-shaping-the-build/K86-the-fde-handbook/README.md) · opt · ~10 h
 
 ## [Track D: Leading AI](D-leading-ai/README.md)
 

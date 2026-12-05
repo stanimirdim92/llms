@@ -19,6 +19,8 @@ You can explain your project's user, its metric and its cost per request to some
 
 - [Systems Engineering](M6-systems-engineering/README.md) · ~1.5 h
 - [Should You Actually Add AI To That? A Four-Question Audit For Product Teams](K81-should-you-actually-add-ai-to-that-a-four-question-audit-for/README.md) · ~0.3 h
+- [AI Engineer & Forward Deployed Engineer Interview Handbook](K85-ai-engineer-forward-deployed-engineer-interview-handbook/README.md) · ~8 h
+- [The FDE Handbook](K86-the-fde-handbook/README.md) · ~10 h
 
 _The part above is generated from the AI Map by `learning/sync_ai_map.py`. Everything after this block is yours: put the stage project here or in its own folder._
 <!-- ai-map:end -->
