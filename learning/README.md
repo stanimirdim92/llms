@@ -61,7 +61,7 @@ It rewrites only the generated part of each README, so your notes stay.
 
 ## [Stage 3: Machine learning foundations](03-ml-foundations/README.md)
 
-15 lessons, ~67 h of core material.
+16 lessons, ~67 h of core material.
 
 - [Machine Learning Specialization](03-ml-foundations/B1-machine-learning-specialization/README.md) · core · not stated
   - [1 · Supervised ML: Regression and Classification](03-ml-foundations/B1-machine-learning-specialization/B2-1-supervised-ml-regression-and-classification/README.md) · core · ~33 h
@@ -78,6 +78,7 @@ It rewrites only the generated part of each README, so your notes stay.
 - [mlcourse.ai](03-ml-foundations/K10-mlcourse-ai/README.md) · opt · ~40 h
   - [1 · Foundations of Machine Learning](03-ml-foundations/E2-ml-with-scikit-learn-pytorch-hugging-face/M1-1-foundations-of-machine-learning/README.md) · alt · ~30 h
 - [Exploratory Data Analysis for Machine Learning](03-ml-foundations/M2-exploratory-data-analysis-for-machine-learning/README.md) · opt · ~14 h
+- [Deep-ML](03-ml-foundations/K90-deep-ml/README.md) · opt · not stated
 
 ## [Stage 4: Deep learning](04-deep-learning/README.md)
 

@@ -34,6 +34,7 @@ You can explain bias versus variance and choose the right metric for an imbalanc
 - [Cynthia Rudin's channel](E18-cynthia-rudin-s-channel/README.md) · not stated
 - [mlcourse.ai](K10-mlcourse-ai/README.md) · ~40 h
 - [Exploratory Data Analysis for Machine Learning](M2-exploratory-data-analysis-for-machine-learning/README.md) · ~14 h
+- [Deep-ML](K90-deep-ml/README.md) · not stated
 
 _The part above is generated from the AI Map by `learning/sync_ai_map.py`. Everything after this block is yours: put the stage project here or in its own folder._
 <!-- ai-map:end -->
