@@ -100,7 +100,7 @@ It rewrites only the generated part of each README, so your notes stay.
 
 ## [Stage 5: Transformers and LLM internals](05-transformers-and-llm-internals/README.md)
 
-22 lessons, ~100 h of core material.
+23 lessons, ~100 h of core material.
 
 - [Neural Networks: Zero to Hero](05-transformers-and-llm-internals/A18-neural-networks-zero-to-hero/README.md) · core · ~20 h
 - [Build a Large Language Model (From Scratch)](05-transformers-and-llm-internals/C7-build-a-large-language-model-from-scratch/README.md) · core · ~40 h
@@ -124,6 +124,7 @@ It rewrites only the generated part of each README, so your notes stay.
 - [CS336: Language Modeling from Scratch](05-transformers-and-llm-internals/K56-cs336-language-modeling-from-scratch/README.md) · opt · ~25 h
 - [Understanding Positional Embeddings in Modern LLMs](05-transformers-and-llm-internals/K74-understanding-positional-embeddings-in-modern-llms/README.md) · opt · ~1.5 h
 - [How the memory for a million tokens shrank 150,000 times](05-transformers-and-llm-internals/K75-how-the-memory-for-a-million-tokens-shrank-150-000-times/README.md) · opt · ~0.4 h
+- [Let's understand micrograd](05-transformers-and-llm-internals/K89-let-s-understand-micrograd/README.md) · opt · ~0.5 h
 
 ## [Stage 6: Fine-tuning and alignment](06-fine-tuning-and-alignment/README.md)
 

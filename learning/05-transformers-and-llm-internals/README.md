@@ -38,6 +38,7 @@ You can explain attention, KV cache, tokenization quirks and why context length 
 - [CS336: Language Modeling from Scratch](K56-cs336-language-modeling-from-scratch/README.md) · ~25 h
 - [Understanding Positional Embeddings in Modern LLMs](K74-understanding-positional-embeddings-in-modern-llms/README.md) · ~1.5 h
 - [How the memory for a million tokens shrank 150,000 times](K75-how-the-memory-for-a-million-tokens-shrank-150-000-times/README.md) · ~0.4 h
+- [Let's understand micrograd](K89-let-s-understand-micrograd/README.md) · ~0.5 h
 
 _The part above is generated from the AI Map by `learning/sync_ai_map.py`. Everything after this block is yours: put the stage project here or in its own folder._
 <!-- ai-map:end -->
