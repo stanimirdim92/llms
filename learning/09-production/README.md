@@ -11,55 +11,55 @@ Ship your Stage 7 or Stage 8 app with Docker, run its eval suite in CI, add trac
 
 A regression in your prompt or model gets caught by CI before users see it.
 
-## Core: do this
+## Core: do this (`core/`)
 
-- [Machine Learning in Production](C9-machine-learning-in-production/README.md) · ~12 h
-- [MLOps Zoomcamp](C10-mlops-zoomcamp/README.md) · ~60 h
-- [Agents Towards Production](F18-agents-towards-production/README.md) · ~25 h
-- [Evaluating AI Agents](L21-evaluating-ai-agents/README.md) · ~3 h
-- [AI Evals: Everything You Need to Know (FAQ)](K44-ai-evals-everything-you-need-to-know-faq/README.md) · ~5 h
-- [Demystifying evals for AI agents](K45-demystifying-evals-for-ai-agents/README.md) · ~1 h
-- [AI Red Teaming 101](K46-ai-red-teaming-101/README.md) · ~4 h
+- [Machine Learning in Production](core/01-machine-learning-production/README.md) · ~12 h
+- [MLOps Zoomcamp](core/02-mlops-zoomcamp/README.md) · ~60 h
+- [Agents Towards Production](core/03-agents-towards-production/README.md) · ~25 h
+- [Evaluating AI Agents](core/04-evaluating-ai-agents/README.md) · ~3 h
+- [AI Evals: Everything You Need to Know (FAQ)](core/05-ai-evals-everything-you-need/README.md) · ~5 h
+- [Demystifying evals for AI agents](core/06-demystifying-evals-ai-agents/README.md) · ~1 h
+- [AI Red Teaming 101](core/07-ai-red-teaming-101/README.md) · ~4 h
 
-## Alternative: same ground as a core item, pick at most one
+## Optional depth (`optional/`)
 
-- [LLM Engineer's Handbook](S6-llm-engineer-s-handbook/README.md) · not stated
+- [Machine Learning Zoomcamp](optional/01-machine-learning-zoomcamp/README.md) · ~120 h
+- [Apache Airflow](optional/02-apache-airflow/README.md) · not stated
+- [DeepLearning.AI Data Engineering Professional Certificate](optional/03-deeplearning-ai-data-engineering/README.md) · ~106 h
+- [Foundations of AI and Machine Learning](optional/04-foundations-ai-machine-learning/README.md) · ~40 h
+- [NeMo Agent Toolkit: Making Agents Reliable](optional/05-nemo-agent-toolkit/README.md) · ~1.5 h
+- [Safe and Reliable AI via Guardrails](optional/06-safe-reliable-ai-via-guardrails/README.md) · ~2 h
+- [Fast & Efficient LLM Inference with vLLM](optional/07-fast-efficient-llm-inference/README.md) · ~1.5 h
+- [Semantic Caching for AI Agents](optional/08-semantic-caching-ai-agents/README.md) · ~1.5 h
+- [From MLOps to ML Systems with FTI Pipelines](optional/09-from-mlops-ml-systems-fti/README.md) · ~0.5 h
+- [What is Inference?](optional/10-what-is-inference/README.md) · ~0.3 h
+- [Made With ML](optional/11-made-ml/README.md) · ~30 h
+- [Agent Starter Pack](optional/12-agent-starter-pack/README.md) · not stated
+- [Red Teaming LLM Applications](optional/13-red-teaming-llm-applications/README.md) · not stated
+- [Governing AI Agents](optional/14-governing-ai-agents/README.md) · not stated
+- [LangSmith Agent Lifecycle Workshop](optional/15-langsmith-agent-lifecycle/README.md) · not stated
+- [LangSmith](optional/16-langsmith/README.md) · not stated
+- [Quickstart: LangSmith Essentials](optional/17-quickstart-langsmith-essentials/README.md) · not stated
+- [Evaluating and Improving Agentic Applications](optional/18-evaluating-improving-agentic/README.md) · ~15 h
+- [LLMOps](optional/19-llmops/README.md) · ~1.5 h
+- [Hugging Face Spaces](optional/20-hugging-face-spaces/README.md) · not stated
+- [Streamlit Community Cloud](optional/21-streamlit-community-cloud/README.md) · not stated
+- [Open Source LLMOps Solutions](optional/22-open-source-llmops-solutions/README.md) · ~40 h
+- [Mastering LLM Evaluation: Build Reliable Scalable AI Systems](optional/23-mastering-llm-evaluation/README.md) · ~10 h
+- [Web Security Academy: Web LLM attacks](optional/24-web-security-academy/README.md) · ~4 h
+- [6.5940 TinyML and Efficient AI Computing](optional/25-6-5940-tinyml-efficient-ai/README.md) · ~35 h
+- [Error Analysis for Agent Products (Substack Brain, Lesson 5)](optional/26-error-analysis-agent-products/README.md) · ~3 h
+- [Evals for AI Engineers (book excerpt: the Three Gulfs and Analyze-Measure-Improve)](optional/27-evals-ai-engineers/README.md) · ~0.3 h
+- [How we do agent evals at Together AI](optional/28-how-we-do-agent-evals-at/README.md) · ~0.5 h
+- [Stripe evals: Measuring real-world coding agent performance](optional/29-stripe-evals-measuring-real/README.md) · ~0.4 h
+- [When Can You Ship on Offline Evals Alone?](optional/30-when-can-you-ship-offline-evals/README.md) · ~0.3 h
+- [Your Model Is a Dependency](optional/31-model-is-dependency/README.md) · ~0.3 h
+- [Cross-request KV cache exposure in the GLM-5.3 Workers AI model, and our remediation with SGLang](optional/32-cross-request-kv-cache-exposure/README.md) · ~0.5 h
+- [Building an Agent Sandbox from Scratch in Python](optional/33-building-agent-sandbox-from/README.md) · ~2 h
 
-## Optional depth
+## Alternative: same ground as a core item, pick at most one (`alternatives/`)
 
-- [Machine Learning Zoomcamp](C11-machine-learning-zoomcamp/README.md) · ~120 h
-- [Apache Airflow](F1-apache-airflow/README.md) · not stated
-- [DeepLearning.AI Data Engineering Professional Certificate](E10-deeplearning-ai-data-engineering-professional-certificate/README.md) · ~106 h
-- [Foundations of AI and Machine Learning](A7-foundations-of-ai-and-machine-learning/README.md) · ~40 h
-- [NeMo Agent Toolkit: Making Agents Reliable](L22-nemo-agent-toolkit-making-agents-reliable/README.md) · ~1.5 h
-- [Safe and Reliable AI via Guardrails](L23-safe-and-reliable-ai-via-guardrails/README.md) · ~2 h
-- [Fast & Efficient LLM Inference with vLLM](L24-fast-efficient-llm-inference-with-vllm/README.md) · ~1.5 h
-- [Semantic Caching for AI Agents](L25-semantic-caching-for-ai-agents/README.md) · ~1.5 h
-- [From MLOps to ML Systems with FTI Pipelines](K26-from-mlops-to-ml-systems-with-fti-pipelines/README.md) · ~0.5 h
-- [What is Inference?](K27-what-is-inference/README.md) · ~0.3 h
-- [Made With ML](K28-made-with-ml/README.md) · ~30 h
-- [Agent Starter Pack](K29-agent-starter-pack/README.md) · not stated
-- [Red Teaming LLM Applications](N9-red-teaming-llm-applications/README.md) · not stated
-- [Governing AI Agents](N10-governing-ai-agents/README.md) · not stated
-- [LangSmith Agent Lifecycle Workshop](S4-langsmith-agent-lifecycle-workshop/README.md) · not stated
-- [LangSmith](LC3-langsmith/README.md) · not stated
-- [Quickstart: LangSmith Essentials](LC4-quickstart-langsmith-essentials/README.md) · not stated
-- [Evaluating and Improving Agentic Applications](Q11-evaluating-and-improving-agentic-applications/README.md) · ~15 h
-- [LLMOps](Q12-llmops/README.md) · ~1.5 h
-- [Hugging Face Spaces](Q13-hugging-face-spaces/README.md) · not stated
-- [Streamlit Community Cloud](Q14-streamlit-community-cloud/README.md) · not stated
-- [Open Source LLMOps Solutions](K42-open-source-llmops-solutions/README.md) · ~40 h
-- [Mastering LLM Evaluation: Build Reliable Scalable AI Systems](K43-mastering-llm-evaluation-build-reliable-scalable-ai-systems/README.md) · ~10 h
-- [Web Security Academy: Web LLM attacks](K47-web-security-academy-web-llm-attacks/README.md) · ~4 h
-- [6.5940 TinyML and Efficient AI Computing](K49-6-5940-tinyml-and-efficient-ai-computing/README.md) · ~35 h
-- [Error Analysis for Agent Products (Substack Brain, Lesson 5)](K58-error-analysis-for-agent-products-substack-brain-lesson-5/README.md) · ~3 h
-- [Evals for AI Engineers (book excerpt: the Three Gulfs and Analyze-Measure-Improve)](K59-evals-for-ai-engineers-book-excerpt-the-three-gulfs-and-anal/README.md) · ~0.3 h
-- [How we do agent evals at Together AI](K60-how-we-do-agent-evals-at-together-ai/README.md) · ~0.5 h
-- [Stripe evals: Measuring real-world coding agent performance](K61-stripe-evals-measuring-real-world-coding-agent-performance/README.md) · ~0.4 h
-- [When Can You Ship on Offline Evals Alone?](K62-when-can-you-ship-on-offline-evals-alone/README.md) · ~0.3 h
-- [Your Model Is a Dependency](K63-your-model-is-a-dependency/README.md) · ~0.3 h
-- [Cross-request KV cache exposure in the GLM-5.3 Workers AI model, and our remediation with SGLang](K78-cross-request-kv-cache-exposure-in-the-glm-5-3-workers-ai-mo/README.md) · ~0.5 h
-- [Building an Agent Sandbox from Scratch in Python](K79-building-an-agent-sandbox-from-scratch-in-python/README.md) · ~2 h
+- [LLM Engineer's Handbook](alternatives/01-llm-engineer-s-handbook/README.md) · not stated
 
 _The part above is generated from the AI Map by `learning/sync_ai_map.py`. Everything after this block is yours: put the stage project here or in its own folder._
 <!-- ai-map:end -->

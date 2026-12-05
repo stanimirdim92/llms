@@ -11,30 +11,30 @@ Build a question-answering bot over your own docs (for example, a codebase you k
 
 You can show measured retrieval precision before and after a reranker.
 
-## Core: do this
+## Core: do this (`core/`)
 
-- [RAG From Scratch](A20-rag-from-scratch/README.md) · ~4 h
-- [RAG_Techniques](F16-rag-techniques/README.md) · ~20 h
-- [Retrieval Augmented Generation (RAG)](L11-retrieval-augmented-generation-rag/README.md) · ~26 h
-- [Production Agentic RAG Course (arXiv Paper Curator)](P1-production-agentic-rag-course-arxiv-paper-curator/README.md) · ~30 h
-- [Introducing Contextual Retrieval](K19-introducing-contextual-retrieval/README.md) · ~0.5 h
+- [RAG From Scratch](core/01-rag-from-scratch/README.md) · ~4 h
+- [RAG_Techniques](core/02-rag-techniques/README.md) · ~20 h
+- [Retrieval Augmented Generation (RAG)](core/03-retrieval-augmented-generation/README.md) · ~26 h
+- [Production Agentic RAG Course (arXiv Paper Curator)](core/04-production-agentic-rag-course/README.md) · ~30 h
+- [Introducing Contextual Retrieval](core/05-introducing-contextual-retrieval/README.md) · ~0.5 h
 
-## Alternative: same ground as a core item, pick at most one
+## Optional depth (`optional/`)
 
-- [Fundamentals of AI Agents Using RAG and LangChain](D16-fundamentals-of-ai-agents-using-rag-and-langchain/README.md) · ~9 h
-- [Project: Generative AI Applications with RAG and LangChain](D17-project-generative-ai-applications-with-rag-and-langchain/README.md) · ~10 h
+- [Qdrant vector DB: installation and setup](optional/01-qdrant-vector-db/README.md) · ~1 h
+- [bRAG-langchain](optional/02-brag-langchain/README.md) · ~8 h
+- [MongoDB GenAI Showcase](optional/03-mongodb-genai-showcase/README.md) · not stated
+- [Advanced Retrieval for AI with Chroma](optional/04-advanced-retrieval-ai-chroma/README.md) · ~1 h
+- [Document AI: From OCR to Agentic Doc Extraction](optional/05-document-ai-from-ocr-agentic-doc/README.md) · not stated
+- [Knowledge Graphs for RAG](optional/06-knowledge-graphs-rag/README.md) · not stated
+- [GraphRAG](optional/07-graphrag/README.md) · not stated
+- [Building and Evaluating Advanced RAG](optional/08-building-evaluating-advanced-rag/README.md) · ~2 h
+- [Chroma](optional/09-chroma/README.md) · not stated
 
-## Optional depth
+## Alternative: same ground as a core item, pick at most one (`alternatives/`)
 
-- [Qdrant vector DB: installation and setup](F13-qdrant-vector-db-installation-and-setup/README.md) · ~1 h
-- [bRAG-langchain](F10-brag-langchain/README.md) · ~8 h
-- [MongoDB GenAI Showcase](F20-mongodb-genai-showcase/README.md) · not stated
-- [Advanced Retrieval for AI with Chroma](L12-advanced-retrieval-for-ai-with-chroma/README.md) · ~1 h
-- [Document AI: From OCR to Agentic Doc Extraction](N6-document-ai-from-ocr-to-agentic-doc-extraction/README.md) · not stated
-- [Knowledge Graphs for RAG](N7-knowledge-graphs-for-rag/README.md) · not stated
-- [GraphRAG](S3-graphrag/README.md) · not stated
-- [Building and Evaluating Advanced RAG](Q5-building-and-evaluating-advanced-rag/README.md) · ~2 h
-- [Chroma](Q6-chroma/README.md) · not stated
+- [Fundamentals of AI Agents Using RAG and LangChain](alternatives/01-fundamentals-ai-agents-using-rag/README.md) · ~9 h
+- [Project: Generative AI Applications with RAG and LangChain](alternatives/02-project-generative-ai/README.md) · ~10 h
 
 _The part above is generated from the AI Map by `learning/sync_ai_map.py`. Everything after this block is yours: put the stage project here or in its own folder._
 <!-- ai-map:end -->

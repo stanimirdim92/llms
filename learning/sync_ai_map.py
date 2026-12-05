@@ -7,7 +7,8 @@ claude.ai artifact. This script reads its STAGES and R arrays and writes:
 
     learning/README.md                         index of every lesson, regenerated each run
     learning/<stage>/README.md                 the stage's goal, project and exit check
-    learning/<stage>/<id>-<slug>/README.md     one lesson: link, summary, notes
+    learning/<stage>/core/NN-<name>/README.md  one lesson: link, summary, notes
+                                               (also optional/ and alternatives/)
 
 Only the block between the ai-map markers in a README is rewritten. Everything
 below it is yours and survives every run, so notes and code in a lesson folder
@@ -182,26 +183,68 @@ def stage_label(stage: dict) -> str:
     return f"Track {n}: {stage['title']}" if stage.get("side") else f"Stage {n}: {stage['title']}"
 
 
-def stage_block(stage: dict, lessons: list[tuple[dict, str]]) -> str:
+def stage_block(stage: dict, lessons: list[tuple[dict, str]], targets: dict, lesson_ids: set) -> str:
     lines = [f"# {stage_label(stage)}", "", stage["goal"], ""]
     lines += ["## Build", "", stage["project"], "", "## Move on when", "", stage["check"], ""]
-    for role in ("core", "alt", "opt"):
-        rows = [(x, rel) for x, rel in lessons if x["r"] == role]
-        if rows:
-            lines += [f"## {ROLE_LABEL[role]}", ""]
-            lines += [f"- [{x['t']}]({rel}/README.md) · {fmt_hours(x.get('h'))}" for x, rel in rows]
-            lines.append("")
+    for role in ROLE_ORDER:
+        rows = [(x, rel) for x, rel in lessons if x["r"] == role and x.get("parent") not in lesson_ids]
+        if not rows:
+            continue
+        lines += [f"## {ROLE_LABEL[role]} (`{ROLE_DIR[role]}/`)", ""]
+        for x, rel in rows:
+            lines.append(f"- {MARK[status_of(targets[x['id']])]}[{x['t']}]({rel}/README.md) · {fmt_hours(x.get('h'))}")
+            for k, krel in lessons:
+                if k.get("parent") == x["id"]:
+                    tag = "" if k["r"] == role else f" · {k['r']}"
+                    lines.append(f"  - {MARK[status_of(targets[k['id']])]}[{k['t']}]({krel}/README.md) · {fmt_hours(k.get('h'))}{tag}")
+        lines.append("")
     lines.append("_The part above is generated from the AI Map by `learning/sync_ai_map.py`. Everything after this block is yours: put the stage project here or in its own folder._")
     return "\n".join(lines)
 
 
+ROLE_DIR = {"core": "core", "opt": "optional", "alt": "alternatives"}
+ROLE_ORDER = ("core", "opt", "alt")
+STOP = {"a", "an", "the", "and", "of", "for", "to", "with", "in", "on", "by", "your"}
+
+
+def short_slug(title: str) -> str:
+    """A short folder name: "1 · Supervised ML: Regression and ..." -> "supervised-ml-regression"."""
+    t = re.sub(r"^\d+\s*·\s*", "", title)
+    t = re.sub(r"\(.*?\)", "", t).split(":")[0] if len(t.split(":")[0]) > 12 else re.sub(r"\(.*?\)", "", t)
+    words = [w for w in slug(t).split("-") if w and w not in STOP]
+    out = ""
+    for w in words:
+        if len(out) + len(w) + 1 > 32:
+            break
+        out = f"{out}-{w}" if out else w
+    return out or slug(title)[:32]
+
+
+MAP_ID = re.compile(r"\*\*Map id:\*\* `([A-Za-z0-9]+)`")
+
+
 def find_existing(root: Path) -> dict[str, Path]:
+    """Lesson id -> folder, read from the "Map id" line of each README (folder names may change)."""
     found: dict[str, Path] = {}
     for readme in root.rglob("README.md"):
-        m = re.match(r"^([A-Z]+[0-9]+[a-z]?)-", readme.parent.name)
+        m = MAP_ID.search(readme.read_text(encoding="utf-8"))
         if m:
             found[m.group(1)] = readme.parent
     return found
+
+
+def status_of(folder: Path) -> str:
+    """"done", "doing" or "" from the Status checkboxes in a lesson README."""
+    readme = folder / "README.md"
+    text = readme.read_text(encoding="utf-8") if readme.exists() else ""
+    if re.search(r"^- \[[xX]\] Finished", text, re.M):
+        return "done"
+    if re.search(r"^- \[[xX]\] Started", text, re.M):
+        return "doing"
+    return ""
+
+
+MARK = {"done": "✅ ", "doing": "▶️ ", "": ""}
 
 
 def git_mv(src: Path, dst: Path) -> None:
@@ -212,6 +255,28 @@ def git_mv(src: Path, dst: Path) -> None:
         src.rename(dst)
 
 
+def prune_empty(root: Path) -> None:
+    for d in sorted((p for p in root.rglob("*") if p.is_dir()), key=lambda p: -len(p.parts)):
+        if not any(d.iterdir()):
+            d.rmdir()
+
+
+def plan(lessons: list[dict], lesson_ids: set[str]) -> dict[str, Path]:
+    """Where each lesson goes: <stage>/<core|optional|alternatives>/NN-name, children inside their parent."""
+    targets: dict[str, Path] = {}
+    top = [x for x in lessons if x.get("parent") not in lesson_ids]
+    for n, d in STAGE_DIR.items():
+        for role in ROLE_ORDER:
+            rows = [x for x in top if x["s"] == n and x["r"] == role]
+            for i, x in enumerate(rows, 1):
+                targets[x["id"]] = HERE / d / ROLE_DIR[role] / f"{i:02d}-{short_slug(x['t'])}"
+    for x in top:
+        kids = [k for k in lessons if k.get("parent") == x["id"]]
+        for i, k in enumerate(kids, 1):
+            targets[k["id"]] = targets[x["id"]] / f"{i:02d}-{short_slug(k['t'])}"
+    return targets
+
+
 def main(map_path: str) -> int:
     html = Path(map_path).read_text(encoding="utf-8")
     stages = {s["n"]: s for s in read_array(html, "STAGES")}
@@ -219,55 +284,54 @@ def main(map_path: str) -> int:
     by_id = {x["id"]: x for x in items}
     lessons = [x for x in items if x.get("s") in stages and x["r"] in LESSON_ROLES]
     lesson_ids = {x["id"] for x in lessons}
+    targets = plan(lessons, lesson_ids)
 
-    existing = find_existing(HERE)
-    placed: dict[str, Path] = {}
     moved, created = [], []
-
-    # parents first, so children can be nested inside them
-    def depth(x: dict) -> int:
-        return 1 if x.get("parent") in lesson_ids else 0
-
-    for x in sorted(lessons, key=depth):
-        parent = by_id.get(x.get("parent")) if x.get("parent") in lesson_ids else None
-        base = placed[parent["id"]] if parent else HERE / STAGE_DIR[x["s"]]
-        target = base / f"{x['id']}-{slug(x['t'])}"
-        old = existing.get(x["id"])
+    first = set(find_existing(HERE))
+    # parents first: moving a parent carries its children along, so look again after each move
+    for x in sorted(lessons, key=lambda x: x.get("parent") in lesson_ids):
+        old, target = find_existing(HERE).get(x["id"]), targets[x["id"]]
         if old and old.resolve() != target.resolve():
+            if target.exists():
+                raise SystemExit(f"{target} already exists; move it aside and run again")
             git_mv(old, target)
             moved.append(f"{x['id']}: {old.relative_to(HERE)} -> {target.relative_to(HERE)}")
         elif not old:
             created.append(x["id"])
-        placed[x["id"]] = target
-        write_block(target / "README.md", lesson_block(x, parent, stages[x["s"]]), LESSON_TAIL)
+    for x in lessons:
+        parent = by_id.get(x.get("parent")) if x.get("parent") in lesson_ids else None
+        write_block(targets[x["id"]] / "README.md", lesson_block(x, parent, stages[x["s"]]), LESSON_TAIL)
+    prune_empty(HERE)
 
     index = ["# Learning", "", "One folder per lesson on the [AI Map](https://claude.ai/artifact/5KRkq84PEj5zvbtbBnqmzj).",
-             "Open a lesson's folder, follow the link, and keep your notes and code there.", "",
+             "Each stage has `core/` (do these, in order), `optional/` (extra depth) and `alternatives/`",
+             "(same ground as a core lesson, pick at most one). Folders are numbered in route order.", "",
+             "✅ finished · ▶️ started, read from the Status checkboxes in each lesson's README.", "",
              "Re-run after the map changes: `python3 learning/sync_ai_map.py ../harness/docs/ai-map.html`.",
              "It rewrites only the generated part of each README, so your notes stay.", ""]
-    for n, stage in stages.items():
-        mine = [x for x in lessons if x["s"] == n]
-        rows = []
-        for x in mine:
-            rel = placed[x["id"]].relative_to(HERE / STAGE_DIR[n]).as_posix()
-            rows.append((x, rel))
-        write_block(HERE / STAGE_DIR[n] / "README.md", stage_block(stage, rows), "\n")
-        core_h = sum(x.get("h") or 0 for x in mine if x["r"] == "core")
-        index += [f"## [{stage_label(stage)}]({STAGE_DIR[n]}/README.md)", "",
-                  f"{len(mine)} lessons, ~{core_h:g} h of core material.", ""]
-        for x, rel in rows:
-            mark = {"core": "core", "alt": "alt", "opt": "opt"}[x["r"]]
-            indent = "  " if by_id.get(x.get("parent"), {}).get("id") in lesson_ids else ""
-            index.append(f"{indent}- [{x['t']}]({STAGE_DIR[n]}/{rel}/README.md) · {mark} · {fmt_hours(x.get('h'))}")
+    doing = [x for x in lessons if status_of(targets[x["id"]]) == "doing"]
+    if doing:
+        index += ["## In progress", ""]
+        index += [f"- [{x['t']}]({targets[x['id']].relative_to(HERE).as_posix()}/README.md)" for x in doing]
         index.append("")
+    for n, stage in stages.items():
+        d = HERE / STAGE_DIR[n]
+        mine = [x for x in lessons if x["s"] == n]
+        rows = [(x, targets[x["id"]].relative_to(d).as_posix()) for x in mine]
+        write_block(d / "README.md", stage_block(stage, rows, targets, lesson_ids), "\n")
+        core_h = sum(x.get("h") or 0 for x in mine if x["r"] == "core" and x.get("parent") not in lesson_ids)
+        done = sum(status_of(targets[x["id"]]) == "done" for x in mine)
+        index += [f"## [{stage_label(stage)}]({STAGE_DIR[n]}/README.md)", "",
+                  f"{len(mine)} lessons ({done} done), ~{core_h:g} h of core material.", ""]
     write_block(HERE / "README.md", "\n".join(index), "\n")
 
-    gone = sorted(set(existing) - lesson_ids)
+    gone = sorted(first - lesson_ids)
     print(f"{len(lessons)} lessons: {len(created)} new, {len(moved)} moved.")
     for line in moved:
         print("  moved", line)
+    now = find_existing(HERE)
     for i in gone:
-        print(f"  no longer a lesson on the map, left in place: {existing[i].relative_to(HERE)}")
+        print(f"  no longer a lesson on the map, left in place: {now[i].relative_to(HERE)}")
     return 0
 
 

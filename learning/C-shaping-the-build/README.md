@@ -11,16 +11,16 @@ For your capstone, talk to 2–3 potential users before building, pick one metri
 
 You can explain your project's user, its metric and its cost per request to someone outside engineering in two minutes.
 
-## Core: do this
+## Core: do this (`core/`)
 
-- [Skills Map Part 5: Shaping the Build](N14-skills-map-part-5-shaping-the-build/README.md) · ~0.3 h
+- [Skills Map Part 5: Shaping the Build](core/01-skills-map-part-5/README.md) · ~0.3 h
 
-## Optional depth
+## Optional depth (`optional/`)
 
-- [Systems Engineering](M6-systems-engineering/README.md) · ~1.5 h
-- [Should You Actually Add AI To That? A Four-Question Audit For Product Teams](K81-should-you-actually-add-ai-to-that-a-four-question-audit-for/README.md) · ~0.3 h
-- [AI Engineer & Forward Deployed Engineer Interview Handbook](K85-ai-engineer-forward-deployed-engineer-interview-handbook/README.md) · ~8 h
-- [The FDE Handbook](K86-the-fde-handbook/README.md) · ~10 h
+- [Systems Engineering](optional/01-systems-engineering/README.md) · ~1.5 h
+- [Should You Actually Add AI To That? A Four-Question Audit For Product Teams](optional/02-should-you-actually-add-ai-that/README.md) · ~0.3 h
+- [AI Engineer & Forward Deployed Engineer Interview Handbook](optional/03-ai-engineer-forward-deployed/README.md) · ~8 h
+- [The FDE Handbook](optional/04-fde-handbook/README.md) · ~10 h
 
 _The part above is generated from the AI Map by `learning/sync_ai_map.py`. Everything after this block is yours: put the stage project here or in its own folder._
 <!-- ai-map:end -->
