@@ -77,13 +77,14 @@ Dreaming: The model generates a fictional Amazon product listing for a book that
 Hallucination: We ask the model for the ISBN of an existing book, and it invents one instead of acknowledging that it doesn't know.
 
 # Training The Assistant
-- Pretraining:  Models learn broad patterns from huge text corpora by predicting missing or next tokens. - this is where the model is created llama-2-70b
----
-- Post-training: adapts capabilities and behaviour towards desired outcomes.
---- 
-- Fine-tuning into an assistant: Raw pretrained models are document completers, not chat assistants; instruction tuning and RLHF shape them to answer questions helpfully and follow directions.
----
-- Reinforcement Learning from Human Feedback (RLHF)
+### Stage 1 Pretraining:  
+- Models learn broad patterns from huge text corpora by predicting missing or next tokens. - this is where the model is created llama-2-70b
+
+### Stage 2 Post-training: adapts capabilities and behaviour towards desired outcomes.
+- Fine-tuning into an assistant: 
+- Raw pretrained models are document completers, not chat assistants; instruction tuning and RLHF shape them to answer questions helpfully and follow directions.
+
+### Reinforcement Learning from Human Feedback (RLHF)
 
 
 ```mermaid
@@ -96,6 +97,14 @@ graph TD
     D --> G[Instruction-following model]
     E --> G
     F --> G
+    
+    style A fill:#ff6b6b
+    style B fill:#4ecdc4
+    style C fill:#45b7d1
+    style D fill:#96ceb4
+    style E fill:#feca57
+    style F fill:#ff9ff3
+    style G fill:#54a0ff
 ```
 
 ME: so we have lllama-2-70b. this is pre training. the model first train on 10TB of data for example.
