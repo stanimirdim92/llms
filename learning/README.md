@@ -66,7 +66,7 @@ It rewrites only the generated part of each README, so your notes stay.
 
 ## [Track C: Shaping the build](C-shaping-the-build/README.md)
 
-5 lessons (0 done), ~0.3 h of core material.
+6 lessons (0 done), ~0.3 h of core material.
 
 ## [Track D: Leading AI](D-leading-ai/README.md)
 
