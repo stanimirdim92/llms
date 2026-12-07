@@ -5,7 +5,7 @@
 # unannounced would change EVAL/sorted-set behaviour underneath it. Dependabot watches this
 # directory (`docker` ecosystem, weekly, grouped as `base-images`) and opens a PR per patch --
 # merge them: 8.10.1 and 8.10.2 were both SECURITY releases and sat unmerged for weeks.
-FROM redis:8.10.2
+FROM redis:8.12.0
 
 RUN mkdir -p /usr/local/etc/redis
 COPY redis.conf /usr/local/etc/redis/redis.conf
