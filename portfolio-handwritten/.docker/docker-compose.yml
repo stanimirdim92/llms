@@ -70,27 +70,6 @@ services:
       redis:
         condition: service_healthy
 
-  worker:
-    build:
-      context: ..
-      dockerfile: .docker/Dockerfile
-      target: worker
-    restart: unless-stopped
-    env_file:
-      - ../.env
-    environment:
-      QDRANT_URL: http://qdrant:6333
-    volumes:
-      - ../data:/app/data
-      - model_cache:/home/appuser/.cache
-    security_opt:
-      - no-new-privileges:true
-    cap_drop:
-      - ALL
-    depends_on:
-      qdrant:
-        condition: service_healthy
-
   nginx:
     build:
       context: nginx

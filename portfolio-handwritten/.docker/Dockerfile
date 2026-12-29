@@ -1,6 +1,5 @@
 # syntax=docker/dockerfile:1
 
-# Two images from one build: `--target api` and `--target worker`.
 FROM python:3.14-slim AS builder
 
 ENV PYTHONDONTWRITEBYTECODE=1 \
@@ -48,7 +47,6 @@ ENV HOME=/home/appuser
 ENV XDG_CACHE_HOME=/home/appuser/.cache \
     HF_HOME=/home/appuser/.cache/huggingface \
     TORCH_HOME=/home/appuser/.cache/torch
-# Keep .cache empty: api and worker mount one volume here, and files inside make their start race.
 RUN mkdir -p /home/appuser/.cache && chown -R appuser:app /home/appuser/.cache
 
 WORKDIR /app
@@ -76,10 +74,3 @@ CMD ["bash", "-c", "exec gunicorn app.api.main:app \
     --max-requests 1000 \
     --max-requests-jitter 100 \
     --preload"]
-
-FROM runtime AS worker
-USER appuser
-# Point at tasks.app: importing tasks.py registers the task.
-CMD ["bash", "-c", "procrastinate --app=app.worker.tasks.app worker \
-    --concurrency ${WORKER_CONCURRENCY:-2} \
-    --queues ingest"]
