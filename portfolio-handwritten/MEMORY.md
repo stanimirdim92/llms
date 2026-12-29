@@ -21,7 +21,7 @@ address and no private documents in it.
 | 2026-12-29 | RQ for the queue, at step 6 | It uses Redis, is small, and there is only one kind of job. Celery is too much for that. |
 | 2026-12-29 | Chunk size is measured, not guessed | 1000 with 200 overlap is only a common default. |
 | 2026-12-29 | Python 3.14.4 or newer, with uv | |
-| 2026-12-29 | All Docker ports on 127.0.0.1 | Docker opens published ports past the firewall. |
+| 2026-12-29 | Only nginx (80, 443) is published; the other ports stay on 127.0.0.1 | Docker opens published ports past `ufw`. The DigitalOcean firewall lets in only the owner. |
 
 ## Open decisions
 
@@ -54,7 +54,7 @@ address and no private documents in it.
 
 ## State on 2026-12-29
 
-- `api` does not start: `app/api/routers/ask.py` still imports from the old project.
+- `api` starts. `/health/live` works, and `POST /v1/ask` repeats the question back; it does not call Claude yet.
 - `app/config.py`, `app/logs.py`, `app/rate_limit.py` and most of `app/api/` are copies from the old project.
 - Compose has `qdrant`, `redis`, `api` and `nginx`. There is no worker yet.
 - `README.md` is empty.

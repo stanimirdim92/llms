@@ -74,3 +74,4 @@ CMD ["bash", "-c", "exec gunicorn app.api.main:app \
     --max-requests 1000 \
     --max-requests-jitter 100 \
     --preload"]
+#docker compose -f .docker/docker-compose.yml down && docker compose -f .docker/docker-compose.yml --env-file .env up -d --build --remove-orphans

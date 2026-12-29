@@ -84,9 +84,8 @@ services:
         EDGE_BURST_UPLOAD: ${EDGE_BURST_UPLOAD:-10}
     restart: unless-stopped
     ports:
-      # Private until there is a domain and HTTPS. Reach it through an SSH tunnel.
-      - "127.0.0.1:80:80"
-      - "127.0.0.1:443:443"
+      - "80:80"
+      - "443:443"
     security_opt:
       - no-new-privileges:true
     cap_drop:
