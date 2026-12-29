@@ -1,0 +1,131 @@
+# Run from the project folder, always with --env-file:
+#   docker compose -f .docker/docker-compose.yml --env-file .env up -d
+#
+# Not `portfolio`: that is the original project, and sharing its name would take over its volumes.
+name: portfolio-handwritten
+
+services:
+  qdrant:
+    # Keep major.minor in step with qdrant-client in pyproject.toml.
+    image: qdrant/qdrant:v1.21.0
+    restart: unless-stopped
+    ports:
+      # Keep 127.0.0.1: without it Docker opens the port to the internet, past the firewall.
+      - "127.0.0.1:${QDRANT_HOST_PORT:-6333}:6333"
+    volumes:
+      - qdrant_data:/qdrant/storage
+    security_opt:
+      - no-new-privileges:true
+    cap_drop:
+      - ALL
+    healthcheck:
+      test: ["CMD-SHELL", "bash -c ':> /dev/tcp/127.0.0.1/6333' || exit 1"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+
+  redis:
+    build:
+      context: ../redis
+      dockerfile: Dockerfile
+    restart: unless-stopped
+    ports:
+      # Keep 127.0.0.1: this Redis has no password.
+      - "127.0.0.1:${REDIS_PORT:-6379}:6379"
+    security_opt:
+      - no-new-privileges:true
+    cap_drop:
+      - ALL
+    healthcheck:
+      test: ["CMD", "redis-cli", "ping"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+
+  api:
+    build:
+      context: ..
+      dockerfile: .docker/Dockerfile
+      target: api
+    restart: unless-stopped
+    ports:
+      - "127.0.0.1:${PORT:-8000}:${PORT:-8000}"
+    env_file:
+      - ../.env
+    environment:
+      QDRANT_URL: http://qdrant:6333
+      REDIS_HOST: redis
+      # The port inside the network. REDIS_PORT in .env is the one on the host.
+      REDIS_PORT: "6379"
+    volumes:
+      - ../data:/app/data
+      - model_cache:/home/appuser/.cache
+    security_opt:
+      - no-new-privileges:true
+    cap_drop:
+      - ALL
+    depends_on:
+      qdrant:
+        condition: service_healthy
+      redis:
+        condition: service_healthy
+
+  worker:
+    build:
+      context: ..
+      dockerfile: .docker/Dockerfile
+      target: worker
+    restart: unless-stopped
+    env_file:
+      - ../.env
+    environment:
+      QDRANT_URL: http://qdrant:6333
+    volumes:
+      - ../data:/app/data
+      - model_cache:/home/appuser/.cache
+    security_opt:
+      - no-new-privileges:true
+    cap_drop:
+      - ALL
+    depends_on:
+      qdrant:
+        condition: service_healthy
+
+  nginx:
+    build:
+      context: nginx
+      dockerfile: Dockerfile
+      args:
+        API_PORT: ${PORT:-8000}
+        REQUEST_TIMEOUT: ${GUNICORN_TIMEOUT:-120}
+        MAX_UPLOAD_MB: ${MAX_UPLOAD_SIZE_MB:-20}
+        EDGE_RATE_GENERAL: ${EDGE_RATE_GENERAL:-20}
+        EDGE_BURST_GENERAL: ${EDGE_BURST_GENERAL:-40}
+        EDGE_RATE_UPLOAD: ${EDGE_RATE_UPLOAD:-30}
+        EDGE_BURST_UPLOAD: ${EDGE_BURST_UPLOAD:-10}
+    restart: unless-stopped
+    ports:
+      # Private until there is a domain and HTTPS. Reach it through an SSH tunnel.
+      - "127.0.0.1:80:80"
+      - "127.0.0.1:443:443"
+    security_opt:
+      - no-new-privileges:true
+    cap_drop:
+      - ALL
+    cap_add:
+      - NET_BIND_SERVICE
+      - SETUID
+      - SETGID
+      - CHOWN
+    depends_on:
+      api:
+        condition: service_healthy
+    healthcheck:
+      test: ["CMD-SHELL", "bash -c ':> /dev/tcp/127.0.0.1/80' || exit 1"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+
+volumes:
+  qdrant_data:
+  model_cache:

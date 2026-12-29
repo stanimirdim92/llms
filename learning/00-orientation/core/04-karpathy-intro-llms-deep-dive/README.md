@@ -186,3 +186,14 @@ The key thing to remember is that **both pretraining and post-training modify mo
 - Pretraining builds the foundation. 
 - SFT teaches desired behavior through demonstrations. 
 - Preference optimization and reinforcement learning further refine that behavior.
+
+![img_1.png](img_1.png)
+
+https://www.youtube.com/watch?v=7xTGNNLPyMI&t=83s
+
+# PRETRAINING:
+#### STEP 1
+We want a large diversity with high quality documents and many of them.
+![img_2.png](img_2.png)
+
+https://huggingface.co/spaces/HuggingFaceFW/blogpost-fineweb-v1

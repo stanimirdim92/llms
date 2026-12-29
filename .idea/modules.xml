@@ -6,6 +6,7 @@
       <module fileurl="file://$PROJECT_DIR$/.idea/fastai-dl.iml" filepath="$PROJECT_DIR$/.idea/fastai-dl.iml" />
       <module fileurl="file://$PROJECT_DIR$/.idea/llms.iml" filepath="$PROJECT_DIR$/.idea/llms.iml" />
       <module fileurl="file://$PROJECT_DIR$/.idea/portfolio-ai.iml" filepath="$PROJECT_DIR$/.idea/portfolio-ai.iml" />
+      <module fileurl="file://$PROJECT_DIR$/.idea/portfolio-handwritten.iml" filepath="$PROJECT_DIR$/.idea/portfolio-handwritten.iml" />
       <module fileurl="file://$PROJECT_DIR$/.idea/transformers-course.iml" filepath="$PROJECT_DIR$/.idea/transformers-course.iml" />
     </modules>
   </component>
